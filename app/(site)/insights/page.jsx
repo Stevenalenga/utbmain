@@ -105,7 +105,7 @@ export default function Insights() {
             radial-gradient(circle at 25% 30%, rgba(229,85,60,0.45), transparent 60%),
             radial-gradient(circle at 75% 70%, rgba(229,85,60,0.25), transparent 50%),
             linear-gradient(180deg, rgba(0,0,0,0.6), rgba(255,255,255,0.1)),
-            url('/illustrations/hero4.jpg')
+            url('/photos/flickr-17.jpg')
           `, backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "overlay, overlay, normal, normal", zIndex: 0, filter: "brightness(0.9) contrast(1.1)" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: "900px", padding: "3rem 1.5rem" }}>
           <h1 style={{ fontSize: "clamp(2.4rem, 5vw, 3.2rem)", fontWeight: 700, marginBottom: "1rem" }}>Insights & Organization Data</h1>

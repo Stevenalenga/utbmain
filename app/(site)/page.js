@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import {
   Baby,
   Briefcase,
@@ -18,16 +19,13 @@ import {
   Landmark,
   HeartHandshake,
 } from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
+import StaggerGrid, { StaggerItem } from "@/components/ui/StaggerGrid";
+import { photos, workInAction } from "@/lib/photos";
 
 export default function Home() {
 
   const [showScroll, setShowScroll] = useState(false);
-
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => setVisible(true), 120);
-  }, []);
 
   // Show scroll-to-top button after scrolling down
   useEffect(() => {
@@ -173,36 +171,23 @@ const stakeholders = [
           justifyContent: "center",
           textAlign: "center",
           overflow: "hidden",
-          background:
-            "linear-gradient(135deg, #FFF4F1 0%, #FDE8E3 40%, #FFFFFF 100%)",
+          color: "#fff",
         }}
       >
-        {/* Decorative Shapes */}
-        <div
+        <motion.div
+          aria-hidden
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 8, ease: "easeOut" }}
           style={{
             position: "absolute",
-            top: "-120px",
-            right: "-120px",
-            width: "320px",
-            height: "320px",
-            background: "rgba(229,85,60,0.12)",
-            borderRadius: "50%",
-            filter: "blur(40px)",
+            inset: 0,
+            backgroundImage: `linear-gradient(180deg, rgba(15,15,15,0.72) 0%, rgba(229,85,60,0.45) 100%), url('${photos.hero.src}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            zIndex: 0,
           }}
         />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-140px",
-            left: "-140px",
-            width: "360px",
-            height: "360px",
-            background: "rgba(68,88,220,0.12)",
-            borderRadius: "50%",
-            filter: "blur(50px)",
-          }}
-        />
-
         <div
           style={{
             maxWidth: "1000px",
@@ -212,52 +197,47 @@ const stakeholders = [
             zIndex: 2,
           }}
         >
-          {/* Heading */}
-          <h1
+          <motion.h1
+            initial={{ opacity: 0, y: -36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             style={{
               fontSize: "clamp(2.6rem, 5vw, 3.6rem)",
               fontWeight: 800,
               lineHeight: 1.15,
               marginBottom: "1.5rem",
-              color: "#1f2937",
-              transform: visible ? "translateY(0)" : "translateY(-50px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.9s ease",
+              color: "#ffffff",
             }}
           >
             Uthabiti Africa
-          </h1>
+          </motion.h1>
 
-          {/* Subtitle */}
-          <p
+          <motion.p
+            initial={{ opacity: 0, y: -24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             style={{
               maxWidth: "880px",
               margin: "0 auto 2.8rem",
               fontSize: "1.15rem",
               lineHeight: 1.8,
-              color: "#4b5563",
-              transform: visible ? "translateY(0)" : "translateY(-30px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.9s ease",
-              transitionDelay: "0.15s",
+              color: "rgba(255,255,255,0.92)",
             }}
           >
             Quality, affordable childcare for all. We empower communities across
             Africa—centering women and marginalized groups—to build sustainable
             livelihoods, resilient systems, and lasting social impact.
-          </p>
+          </motion.p>
 
-          {/* CTA Buttons */}
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             style={{
               display: "flex",
               gap: "1rem",
               justifyContent: "center",
               flexWrap: "wrap",
-              transform: visible ? "translateY(0)" : "translateY(-20px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.9s ease",
-              transitionDelay: "0.3s",
             }}
           >
             <Link
@@ -270,7 +250,7 @@ const stakeholders = [
                 textDecoration: "none",
                 fontWeight: 600,
                 fontSize: "1rem",
-                boxShadow: "0 10px 30px rgba(229,85,60,0.25)",
+                boxShadow: "0 10px 30px rgba(229,85,60,0.35)",
               }}
             >
               Make a Donation
@@ -280,18 +260,18 @@ const stakeholders = [
               href="/contact"
               style={{
                 padding: "0.9rem 2.2rem",
-                border: "2px solid var(--color-primary)",
-                color: "var(--color-primary)",
+                border: "2px solid #ffffff",
+                color: "#ffffff",
                 borderRadius: "999px",
                 textDecoration: "none",
                 fontWeight: 600,
                 fontSize: "1rem",
-                backgroundColor: "#fff",
+                backgroundColor: "transparent",
               }}
             >
               Partner With Us
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -303,6 +283,7 @@ const stakeholders = [
           margin: "auto",
         }}
       >
+        <Reveal>
         {/* Section label */}
         <p
           style={{
@@ -347,6 +328,7 @@ const stakeholders = [
           on reliable childcare to remain economically active. Childcare is not only a
           social service — it is critical economic infrastructure.
         </p>
+        </Reveal>
 
         {/* Impact grid */}
         <div className="impact-grid">
@@ -455,6 +437,263 @@ const stakeholders = [
         `}</style>
       </section>
 
+      {/* MISSION */}
+      <section
+        style={{
+          padding: "clamp(3.5rem, 6vw, 5.5rem) 1.25rem",
+          background: "#fff",
+        }}
+      >
+        <div
+          className="mission-split"
+          style={{
+            maxWidth: "1100px",
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "1.05fr 1fr",
+            gap: "2.5rem",
+            alignItems: "center",
+          }}
+        >
+          <Reveal>
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: "4 / 3",
+                borderRadius: "1.2rem",
+                overflow: "hidden",
+                boxShadow: "0 18px 45px rgba(0,0,0,0.1)",
+              }}
+            >
+              <Image
+                src={photos.mission.src}
+                alt={photos.mission.alt}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <p
+              style={{
+                color: "var(--color-primary)",
+                fontWeight: 600,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontSize: "0.8rem",
+                marginBottom: "0.75rem",
+              }}
+            >
+              Our Mission
+            </p>
+            <h2
+              style={{
+                fontSize: "clamp(1.75rem, 4vw, 2.35rem)",
+                fontWeight: 700,
+                marginBottom: "1rem",
+                lineHeight: 1.25,
+              }}
+            >
+              Strengthening childcare systems so women, children, and communities thrive
+            </h2>
+            <p
+              style={{
+                fontSize: "1.05rem",
+                lineHeight: 1.8,
+                color: "#555",
+                marginBottom: "1.8rem",
+              }}
+            >
+              Uthabiti Africa exists to accelerate quality, affordable childcare for all.
+              We work with governments, practitioners, and partners to reform systems,
+              unlock livelihoods—especially for women—and build lasting social impact
+              across the continent. Through Uthabiti Africa Foundation, we also channel
+              community programmes that turn policy into lived change.
+            </p>
+            <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap" }}>
+              <Link
+                href="/ua-foundation"
+                style={{
+                  padding: "0.85rem 1.8rem",
+                  backgroundColor: "var(--color-primary)",
+                  color: "#fff",
+                  borderRadius: "999px",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                Explore the Foundation
+              </Link>
+              <Link
+                href="/consultancy"
+                style={{
+                  padding: "0.85rem 1.8rem",
+                  border: "2px solid var(--color-primary)",
+                  color: "var(--color-primary)",
+                  borderRadius: "999px",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                }}
+              >
+                Our Advisory Work
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+
+        <style jsx>{`
+          @media (max-width: 900px) {
+            .mission-split {
+              grid-template-columns: 1fr !important;
+            }
+          }
+        `}</style>
+      </section>
+
+      {/* OUR WORK IN ACTION */}
+      <section
+        style={{
+          padding: "clamp(3.5rem, 6vw, 5.5rem) 1.25rem",
+          background: "linear-gradient(180deg, #ffffff 0%, #fff7f4 100%)",
+        }}
+      >
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          <Reveal>
+            <p
+              style={{
+                color: "var(--color-primary)",
+                fontWeight: 600,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontSize: "0.8rem",
+                marginBottom: "0.75rem",
+                textAlign: "center",
+              }}
+            >
+              On the Ground
+            </p>
+            <h2
+              style={{
+                fontSize: "clamp(1.75rem, 5vw, 2.4rem)",
+                fontWeight: 700,
+                lineHeight: 1.25,
+                marginBottom: "1.1rem",
+                textAlign: "center",
+              }}
+            >
+              Our Work in Action
+            </h2>
+            <p
+              style={{
+                maxWidth: "720px",
+                fontSize: "clamp(0.95rem, 3.5vw, 1.05rem)",
+                lineHeight: 1.8,
+                color: "#444",
+                margin: "0 auto 2.5rem",
+                textAlign: "center",
+              }}
+            >
+              From continental forums to county stakeholder convenings, we strengthen
+              childcare systems by bringing together governments, workers, funders,
+              and communities.
+            </p>
+          </Reveal>
+
+          <StaggerGrid
+            className="action-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: "1.5rem",
+            }}
+          >
+            {workInAction.map((item, i) => (
+              <StaggerItem key={i}>
+                <figure className="action-card">
+                  <div className="action-image-wrap">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="action-image"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </div>
+                  <figcaption>
+                    <span className="action-label">{item.label}</span>
+                    <p>{item.caption}</p>
+                  </figcaption>
+                </figure>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+
+        <style jsx>{`
+          .action-card {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 1.1rem;
+            border: 1px solid var(--color-border);
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+            height: 100%;
+          }
+
+          .action-image-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+          }
+
+          .action-image-wrap :global(img) {
+            transition: transform 0.55s ease;
+          }
+
+          .action-card:hover .action-image-wrap :global(img) {
+            transform: scale(1.06);
+          }
+
+          figcaption {
+            padding: 1.1rem 1.2rem 1.3rem;
+          }
+
+          .action-label {
+            display: block;
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+          }
+
+          figcaption p {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #555;
+          }
+
+          @media (max-width: 900px) {
+            :global(.action-grid) {
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+          }
+
+          @media (max-width: 560px) {
+            :global(.action-grid) {
+              grid-template-columns: 1fr !important;
+            }
+          }
+        `}</style>
+      </section>
+
       {/* CATALYTIC INITIATIVES */}
       <section
         style={{
@@ -489,6 +728,7 @@ const stakeholders = [
             zIndex: 1,
           }}
         >
+          <Reveal>
           {/* Header */}
           <p
             style={{
@@ -499,9 +739,6 @@ const stakeholders = [
               fontSize: "0.8rem",
               marginBottom: "0.75rem",
               textAlign: "center",
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.7s ease",
             }}
           >
             Our Flagship Work
@@ -513,9 +750,6 @@ const stakeholders = [
               fontWeight: 700,
               marginBottom: "1.1rem",
               textAlign: "center",
-              transform: visible ? "translateY(0)" : "translateY(25px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.8s ease",
             }}
           >
             Catalytic Initiatives
@@ -529,19 +763,23 @@ const stakeholders = [
               color: "#555",
               margin: "0 auto 3rem",
               textAlign: "center",
-              transform: visible ? "translateY(0)" : "translateY(30px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.9s ease",
-              transitionDelay: "0.1s",
             }}
           >
             Across these initiatives, Uthabiti Africa acts as a backbone organisation,
             convener, and systems reform partner — accelerating childcare transformation
             across Africa.
           </p>
+          </Reveal>
 
           {/* Cards grid */}
-          <div className="initiative-grid">
+          <StaggerGrid
+            className="initiative-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+              gap: "2rem",
+            }}
+          >
             {[
               {
                 logo: "/logos/cac-logo.png",
@@ -572,15 +810,10 @@ const stakeholders = [
                 link: "/",
               },
             ].map((item, i) => (
+              <StaggerItem key={i}>
               <div
-                key={i}
                 className="initiative-card"
-                style={{
-                  transform: visible ? "translateY(0)" : "translateY(40px)",
-                  opacity: visible ? 1 : 0,
-                  transition: "all 0.9s ease",
-                  transitionDelay: `${0.15 + i * 0.12}s`,
-                }}
+                style={{}}
               >
                 <div className="initiative-glow" />
 
@@ -602,18 +835,13 @@ const stakeholders = [
                   Learn More →
                 </Link>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* Responsive styles */}
         <style jsx>{`
-          .initiative-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 2rem;
-          }
-
           .initiative-card {
             position: relative;
             padding: 2.2rem;
@@ -621,6 +849,7 @@ const stakeholders = [
             background: var(--color-white);
             border: 1px solid var(--color-border);
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.06);
+            height: 100%;
           }
 
           .initiative-glow {
@@ -664,11 +893,6 @@ const stakeholders = [
           }
 
           @media (max-width: 768px) {
-            .initiative-grid {
-              grid-template-columns: 1fr;
-              gap: 1.5rem;
-            }
-
             .initiative-card {
               padding: 1.7rem 1.5rem;
             }
@@ -859,6 +1083,7 @@ const stakeholders = [
             position: "relative",
             zIndex: 1,
           }}>
+          <Reveal>
           {/* Label */}
           <p
             style={{
@@ -868,9 +1093,6 @@ const stakeholders = [
               textTransform: "uppercase",
               fontSize: "0.85rem",
               marginBottom: "0.75rem",
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.7s ease",
             }}
           >
             Our Expertise
@@ -882,9 +1104,6 @@ const stakeholders = [
               fontSize: "clamp(2rem, 4vw, 2.6rem)",
               fontWeight: 700,
               marginBottom: "1.25rem",
-              transform: visible ? "translateY(0)" : "translateY(25px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.8s ease",
             }}
           >
             What We Do
@@ -898,19 +1117,16 @@ const stakeholders = [
               lineHeight: 1.8,
               color: "#555",
               marginBottom: "3.5rem",
-              transform: visible ? "translateY(0)" : "translateY(30px)",
-              opacity: visible ? 1 : 0,
-              transition: "all 0.9s ease",
-              transitionDelay: "0.1s",
             }}
           >
             We deliver impact across five strategic pillars that strengthen childcare
             systems, unlock women’s economic participation, and support sustainable
             development across Africa.
           </p>
+          </Reveal>
 
           {/* Pillars grid */}
-          <div
+          <StaggerGrid
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
@@ -949,20 +1165,15 @@ const stakeholders = [
                   "Designing and scaling catalytic models that strengthen Africa’s childcare ecosystem.",
               },
             ].map((item, i) => (
+              <StaggerItem key={i}>
               <div
-                key={i}
                 style={{
                   padding: "2.2rem",
                   borderRadius: "1.3rem",
                   backgroundColor: "var(--color-white)",
                   border: "1px solid var(--color-border)",
                   boxShadow: "0 18px 45px rgba(0,0,0,0.06)",
-                  transform: visible
-                    ? "translateY(0)"
-                    : "translateY(40px)",
-                  opacity: visible ? 1 : 0,
-                  transition: "all 0.9s ease",
-                  transitionDelay: `${0.15 + i * 0.12}s`,
+                  height: "100%",
                 }}
               >
                 {/* Icon */}
@@ -1004,9 +1215,68 @@ const stakeholders = [
                   {item.text}
                 </p>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
+      </section>
+
+      {/* FOUNDATION BRIDGE */}
+      <section
+        style={{
+          position: "relative",
+          padding: "5.5rem 1.5rem",
+          textAlign: "center",
+          color: "#fff",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `linear-gradient(180deg, rgba(15,15,15,0.72), rgba(229,85,60,0.5)), url('${photos.bridge.src}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <Reveal style={{ position: "relative", zIndex: 1, maxWidth: "780px", margin: "0 auto" }}>
+          <p
+            style={{
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              fontSize: "0.8rem",
+              marginBottom: "0.75rem",
+              color: "rgba(255,255,255,0.9)",
+            }}
+          >
+            Uthabiti Africa Foundation
+          </p>
+          <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 700, marginBottom: "1rem" }}>
+            From systems reform to community impact
+          </h2>
+          <p style={{ fontSize: "1.05rem", lineHeight: 1.8, color: "rgba(255,255,255,0.92)", marginBottom: "1.8rem" }}>
+            The Foundation channels grant-funded programmes that empower women and
+            marginalized communities—turning childcare systems work into tangible
+            wellbeing, livelihoods, and local resilience.
+          </p>
+          <Link
+            href="/ua-foundation"
+            style={{
+              display: "inline-block",
+              padding: "0.9rem 2rem",
+              backgroundColor: "#fff",
+              color: "var(--color-primary)",
+              borderRadius: "999px",
+              textDecoration: "none",
+              fontWeight: 700,
+            }}
+          >
+            Discover the Foundation
+          </Link>
+        </Reveal>
       </section>
 
       {/* ACHIEVEMENTS */}
@@ -1125,14 +1395,19 @@ const stakeholders = [
       {/* CTA */}
       <section
         style={{
-          padding: "5rem 1.5rem",
+          padding: "5.5rem 1.5rem",
           textAlign: "center",
+          color: "#fff",
+          backgroundImage: `linear-gradient(180deg, rgba(15,15,15,0.7), rgba(229,85,60,0.55)), url('${photos.homeCta.src}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
-        <h2 style={{ color: "var(--color-primary)", fontSize: "2rem", fontWeight: 700 }}>
-          Join Us in Shaping Africa's Childcare Future
+        <Reveal>
+        <h2 style={{ color: "#fff", fontSize: "2rem", fontWeight: 700 }}>
+          Join Us in Shaping Africa&apos;s Childcare Future
         </h2>
-        <p style={{ maxWidth: "700px", margin: "1rem auto 2rem", color: "#555" }}>
+        <p style={{ maxWidth: "700px", margin: "1rem auto 2rem", color: "rgba(255,255,255,0.92)" }}>
           Be part of the movement transforming childcare systems across the continent.
         </p>
 
@@ -1145,10 +1420,12 @@ const stakeholders = [
             borderRadius: "999px",
             textDecoration: "none",
             fontWeight: 600,
+            boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
           }}
         >
           Contact Us
         </Link>
+        </Reveal>
       </section>
     </main>
 

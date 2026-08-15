@@ -82,6 +82,9 @@ export default function Footer() {
               <Link href="/ua-foundation" style={{ textDecoration: "none", color: "#ddd" }}>UA Foundation</Link>
             </li>
             <li>
+              <Link href="/uganda" style={{ textDecoration: "none", color: "#ddd" }}>Uganda</Link>
+            </li>
+            <li>
               <Link href="/consultancy" style={{ textDecoration: "none", color: "#ddd" }}>Consultancy</Link>
             </li>
             <li>
@@ -89,6 +92,9 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/news" style={{ textDecoration: "none", color: "#ddd" }}>News</Link>
+            </li>
+            <li>
+              <Link href="/careers" style={{ textDecoration: "none", color: "#ddd" }}>Careers</Link>
             </li>
             <li>
               <Link href="/contact" style={{ textDecoration: "none", color: "#ddd" }}>Contact</Link>
@@ -105,7 +111,7 @@ export default function Footer() {
           </p>
           <p style={{ lineHeight: 1.7, marginTop: "0.5rem" }}>
             <strong>Address:</strong><br />
-            Office #1, Overbay Apartments, Church Road, Off Waiyaki Way<br />
+            Mwaka Estate, House 3431, Suna Close, Dagoretti Corner<br />
             P.O. Box 3493 City Square 00200 Nairobi, Kenya
           </p>
           <p style={{ lineHeight: 1.7, marginTop: "0.5rem" }}>

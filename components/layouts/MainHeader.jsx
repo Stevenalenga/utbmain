@@ -15,9 +15,11 @@ export default function MainHeader() {
   const links = [
     { name: "Home", href: "/" },
     { name: "UA Foundation", href: "/ua-foundation" },
+    { name: "Uganda", href: "/uganda" },
     { name: "Consultancy", href: "/consultancy" },
     {name : "Events", href: "/events"},
     { name: "News", href: "/news" },
+    { name: "Careers", href: "/careers" },
     { name: "Contact Us", href: "/contact" },
     { name: "Insights", href: "/insights" },
   ];

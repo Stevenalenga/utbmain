@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   Calendar,
   Users,
@@ -12,26 +13,78 @@ import {
   Lightbulb,
   Network,
 } from "lucide-react";
+import { photos, eventsMoments } from "@/lib/photos";
 
 export default function EventsPage() {
   return (
-    <main style={{ padding: "4rem 1.5rem", maxWidth: "1100px", margin: "0 auto" }}>
+    <main style={{ padding: "0 0 4rem", maxWidth: "100%", margin: "0 auto" }}>
 
       {/* HERO SECTION */}
-      <section style={{ textAlign: "center", marginTop: "2.5rem", marginBottom: "4rem" }}>
-        <h1 style={{ fontSize: "2.8rem", fontWeight: 700, color: "var(--color-primary)" }}>
-          Convening Change. Building Systems. Elevating Care.
-        </h1>
-        <p style={{ maxWidth: "750px", margin: "1rem auto", color: "#555", fontSize: "1.1rem" }}>
-          Uthabiti Africa brings together caregivers, policymakers, innovators, and partners
-          to transform childcare systems across Africa—through powerful events that drive action,
-          learning, and movement building.
-        </p>
+      <section
+        style={{
+          textAlign: "center",
+          marginBottom: "4rem",
+          padding: "5.5rem 1.5rem 4rem",
+          color: "#fff",
+          backgroundImage: `linear-gradient(180deg, rgba(15,15,15,0.68), rgba(229,85,60,0.4)), url('${photos.eventsHero.src}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 2.8rem)", fontWeight: 700, color: "#fff" }}>
+            Convening Change. Building Systems. Elevating Care.
+          </h1>
+          <p style={{ maxWidth: "750px", margin: "1rem auto", color: "rgba(255,255,255,0.92)", fontSize: "1.1rem" }}>
+            Uthabiti Africa brings together caregivers, policymakers, innovators, and partners
+            to transform childcare systems across Africa—through powerful events that drive action,
+            learning, and movement building.
+          </p>
 
-        <div style={{ marginTop: "2rem", display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <Link href="#upcoming" style={btnPrimary}>Explore Upcoming Events</Link>
-          <Link href="/contact" style={btnOutline}>Partner With Us</Link>
-          <Link href="/contact" style={btnGhost}>Join WiC Network</Link>
+          <div style={{ marginTop: "2rem", display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
+            <Link href="#upcoming" style={btnPrimary}>Explore Upcoming Events</Link>
+            <Link href="/contact" style={{ ...btnOutline, borderColor: "#fff", color: "#fff" }}>Partner With Us</Link>
+            <Link href="/contact" style={{ ...btnGhost, color: "#fff", borderColor: "rgba(255,255,255,0.45)" }}>Join WiC Network</Link>
+          </div>
+        </div>
+      </section>
+
+      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 1.5rem" }}>
+
+      {/* EVENT MOMENTS */}
+      <section style={{ marginBottom: "3.5rem" }}>
+        <h2 style={sectionTitle}>Moments from Our Convenings</h2>
+        <p style={{ ...text, marginBottom: "1.5rem" }}>
+          A glimpse of the forums, stakeholder engagements, and learning spaces where Africa&apos;s
+          childcare agenda is shaped.
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "1rem",
+          }}
+        >
+          {eventsMoments.map((photo) => (
+            <div
+              key={photo.src}
+              style={{
+                position: "relative",
+                aspectRatio: "4 / 3",
+                borderRadius: "1rem",
+                overflow: "hidden",
+                border: "1px solid var(--color-border)",
+              }}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -253,6 +306,7 @@ export default function EventsPage() {
           <Link href="/contact" style={btnGhost}>Contact Us</Link>
         </div>
       </section>
+      </div>
     </main>
   );
 }

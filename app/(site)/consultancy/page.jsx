@@ -70,7 +70,7 @@ export default function Consultancy() {
           textAlign: "center",
           color: "var(--color-white)",
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.3)), url('/illustrations/team-headr.jpg')",
+            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.35)), url('/photos/flickr-18.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           padding: "5rem 1.5rem",

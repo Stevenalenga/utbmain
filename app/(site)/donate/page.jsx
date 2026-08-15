@@ -108,7 +108,7 @@ export default function Donate() {
           textAlign: "center",
           color: "var(--color-white)",
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(68,88,220,0.3)), url('/illustrations/hero2.jpg')",
+            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.35)), url('/photos/flickr-15.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

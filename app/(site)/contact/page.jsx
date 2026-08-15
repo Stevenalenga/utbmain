@@ -166,7 +166,7 @@ useEffect(() => {
           color: "var(--color-white)",
           overflow: "hidden",
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.3)), url('/illustrations/team-headr.jpg')",
+            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.35)), url('/photos/flickr-19.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -392,7 +392,7 @@ useEffect(() => {
             <MapPin size={24} color="var(--color-primary)" />
             <div>
               <strong>Visit us</strong>
-              <p>Office #1, Overbay Apartments, Church Road, Off Waiyaki Way</p>
+              <p>Mwaka Estate, House 3431, Suna Close, Dagoretti Corner</p>
             </div>
           </div>
           <div style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>
@@ -415,7 +415,7 @@ useEffect(() => {
             <p style={{ fontWeight: 600, marginBottom: "0.8rem" }}>Get Involved:</p>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               <li><a href="/contact" style={{ color: "var(--color-primary)", textDecoration: "none", fontWeight: 500 }}>Partner With Us</a></li>
-              <li><a href="/contact" style={{ color: "var(--color-primary)", textDecoration: "none", fontWeight: 500 }}>Jobs</a></li>
+              <li><a href="/careers" style={{ color: "var(--color-primary)", textDecoration: "none", fontWeight: 500 }}>Jobs</a></li>
               <li><a href="/contact" style={{ color: "var(--color-primary)", textDecoration: "none", fontWeight: 500 }}>Volunteer</a></li>
               <li><a href="/contact" style={{ color: "var(--color-primary)", textDecoration: "none", fontWeight: 500 }}>Calendar</a></li>
             </ul>
