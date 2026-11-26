@@ -93,21 +93,27 @@ export default function EventsPage() {
         <h2 style={sectionTitle}> Featured Event</h2>
 
         <div style={{ ...card, border: "2px solid var(--color-primary)" }}>
-          <h3 style={cardTitle}>Africa Childcare Forum (Mombasa 2026)</h3>
-          <h3 style={cardTitle}> 16th - 18th Septemter, 2026</h3>
-          <p style={cardSub}>Flagship Continental Convening</p>
+          <h3 style={cardTitle}>Africa Childcare Forum (ACFMombasa2026)</h3>
+          <p style={{ ...cardSub, color: "var(--color-primary)", fontWeight: 600, marginBottom: "0.4rem" }}>
+            Uniting for Care: Africa&apos;s Call to the World
+          </p>
+          <h3 style={cardTitle}>13 – 15 October 2026</h3>
+          <p style={cardSub}>
+            PrideInn Flamingo Beach Resort &amp; Spa, Mombasa · Flagship Continental Convening
+          </p>
 
           <p style={text}>
-            The Africa Childcare Forum is a premier platform bringing together African governments,
-            development partners, researchers, and practitioners to shape the future of childcare
-            across the continent.
+            The Second Africa Childcare Forum (ACFMombasa2026) builds on the momentum from
+            ACFKigali2025 as a continental and global co-learning platform accelerating
+            quality, affordable, and inclusive childcare systems across Africa.
           </p>
 
           <ul style={list}>
-            <li>Sets the continental childcare agenda</li>
-            <li>Showcases innovations</li>
-            <li>Drives regional policy alignment</li>
-            <li>Builds cross-country partnerships</li>
+            <li>Influence childcare policy across Africa</li>
+            <li>Connect with governments and global funders</li>
+            <li>Learn from innovative childcare models</li>
+            <li>Build partnerships across sectors</li>
+            <li>Showcase research, programmes, and innovations</li>
           </ul>
 
           <div style={{ marginTop: "1.5rem" }}>
@@ -120,11 +126,13 @@ export default function EventsPage() {
               Learn More
             </a>
 
-            <a href="https://acf.uthabitiafrica.org/event-register"
-                target="_blank"
+            <a
+              href="https://acf.uthabitiafrica.org/event-register"
+              target="_blank"
               rel="noopener noreferrer"
-             style={{ ...btnOutline, marginLeft: "1rem" }}>
-              Register Interest
+              style={{ ...btnOutline, marginLeft: "1rem" }}
+            >
+              Register Now
             </a>
           </div>
         </div>
@@ -182,18 +190,20 @@ export default function EventsPage() {
               title: "Bungoma Easter Festival",
               date: "3–5 April 2026",
               link: "#",
+            },
+            {
+              title: "Africa Childcare Forum (ACFMombasa2026)",
+              date: "13 – 15 October 2026",
+              venue: "PrideInn Flamingo Beach Resort & Spa, Mombasa",
+              link: "https://acf.uthabitiafrica.org/",
+              external: true,
               highlight: true,
             },
             {
-              title: "Kisumu Childcare Policy Launch",
-              date: "May 2025",
-              link: "#",
-            },
-            {
-              title: "Africa Childcare Forum (Mombasa)",
-              date: "2025",
-              link: "https://acf.uthabiti.africa",
-              external: true,
+              title: "Feeding Hope Initiative",
+              date: "November 2026",
+              venue: "Early Christmas festival for children",
+              link: "/donate",
             },
           ].map((event, i) => (
             <div
@@ -227,6 +237,9 @@ export default function EventsPage() {
               </div>
 
               <h3 style={cardTitle}>{event.title}</h3>
+              {event.venue && (
+                <p style={{ ...text, marginBottom: "0.75rem", fontSize: "0.92rem" }}>{event.venue}</p>
+              )}
 
               {event.external ? (
                 <a href={event.link} target="_blank" rel="noopener noreferrer" style={link}>

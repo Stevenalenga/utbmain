@@ -8,6 +8,6 @@ export const navLinks = [
   { name: "News", href: "/news", title: "News | Uthabiti Africa", description: "Read the latest news and updates about Uthabiti Africa projects and initiatives." },
   { name: "Careers", href: "/careers", title: "Careers | Uthabiti Africa", description: "Explore open roles and join Uthabiti Africa in advancing quality, affordable childcare across Africa." },
   { name: "Contact", href: "/contact", title: "Contact | Uthabiti Africa", description: "Get in touch with Uthabiti Africa. Reach out for queries, partnerships, or support." },
-  { name: "Join Network", href: "/join-network", title: "Join Network | Uthabiti Africa", description: "Become part of the Uthabiti Africa network and contribute to community development." },
+  { name: "Join Network", href: "https://portal.uthabitiafrica.org/join", title: "Join Network | Uthabiti Africa", description: "Become part of the Uthabiti Africa network and contribute to community development." },
   { name: "Donate", href: "/donate", title: "Donate | Uthabiti Africa", description: "Support Uthabiti Africa by donating to our projects and initiatives." },
 ];

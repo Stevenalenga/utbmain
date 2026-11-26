@@ -108,7 +108,7 @@ export default function MainHeader() {
 
             <div style={{ display: "flex", gap: "0.75rem" }}>
               <Link
-                href="https://portal.uthabitiafrica.org/auth/register"
+                href="https://portal.uthabitiafrica.org/join"
                 style={{
                   padding: "0.55rem 1.2rem",
                   borderRadius: "999px",
@@ -191,7 +191,7 @@ export default function MainHeader() {
           })}
 
           <Link
-            href="https://portal.uthabitiafrica.org/auth/register"
+            href="https://portal.uthabitiafrica.org/join"
             onClick={() => setMenuOpen(false)}
             style={{
               marginTop: "1rem",

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import StaggerGrid, { StaggerItem } from "@/components/ui/StaggerGrid";
+import UpcomingEventsCarousel from "@/components/ui/UpcomingEventsCarousel";
 import { photos, workInAction } from "@/lib/photos";
 
 export default function Home() {
@@ -274,6 +275,8 @@ const stakeholders = [
           </motion.div>
         </div>
       </section>
+
+      <UpcomingEventsCarousel />
 
       {/* WHY CHILDCARE MATTERS */}
       <section

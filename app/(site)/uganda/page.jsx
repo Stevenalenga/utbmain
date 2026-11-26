@@ -9,6 +9,7 @@ import {
   Landmark,
   Users,
   Sparkles,
+  Mail,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import StaggerGrid, { StaggerItem } from "@/components/ui/StaggerGrid";
@@ -375,13 +376,35 @@ export default function UgandaPage() {
           <p
             style={{
               maxWidth: "680px",
-              margin: "0 auto 1.8rem",
+              margin: "0 auto 1.2rem",
               lineHeight: 1.75,
               color: "#555",
             }}
           >
             Help turn Uganda&apos;s ECCE Policy 2025 into a childcare system that
             works for children, families and the workforce that cares for them.
+          </p>
+          <p
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              margin: "0 auto 1.8rem",
+              color: "#444",
+              fontSize: "1.05rem",
+            }}
+          >
+            <Mail size={18} color="var(--color-primary)" />
+            <a
+              href="mailto:CAC.Uganda@uthabitiafrica.org"
+              style={{
+                color: "var(--color-primary)",
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              CAC.Uganda@uthabitiafrica.org
+            </a>
           </p>
           <div
             style={{
@@ -391,8 +414,8 @@ export default function UgandaPage() {
               flexWrap: "wrap",
             }}
           >
-            <Link
-              href="/contact"
+            <a
+              href="mailto:CAC.Uganda@uthabitiafrica.org"
               style={{
                 padding: "0.85rem 1.8rem",
                 backgroundColor: "var(--color-primary)",
@@ -403,7 +426,7 @@ export default function UgandaPage() {
               }}
             >
               Contact Us
-            </Link>
+            </a>
             <Link
               href="https://cac.uthabitiafrica.org"
               target="_blank"
