@@ -98,12 +98,12 @@ export default function Insights() {
   // if (loading) return <LoadingScreen text="Loading Insights..." />;
 
   return (
-    <main>
+    <div>
       {/* HERO SECTION */}
       <section style={{ width: "100%", minHeight: "50vh", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", color: "#fff", position: "relative", overflow: "hidden", marginBottom: "3rem" }}>
         <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundImage: `
-            radial-gradient(circle at 25% 30%, rgba(229,85,60,0.45), transparent 60%),
-            radial-gradient(circle at 75% 70%, rgba(229,85,60,0.25), transparent 50%),
+            radial-gradient(circle at 25% 30%, rgba(31,78,95,0.55), transparent 60%),
+            radial-gradient(circle at 75% 70%, rgba(242,183,5,0.28), transparent 50%),
             linear-gradient(180deg, rgba(0,0,0,0.6), rgba(255,255,255,0.1)),
             url('/photos/flickr-17.jpg')
           `, backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "overlay, overlay, normal, normal", zIndex: 0, filter: "brightness(0.9) contrast(1.1)" }} />
@@ -116,7 +116,7 @@ export default function Insights() {
       </section>
 
       {/* FILTER SECTION */}
-      <section style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2.5rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto" }}>
+      <section style={{ display: "flex", flexWrap: "wrap", gap: "1rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto", padding: "0 1.25rem" }}>
         <select value={filters.county} onChange={(e) => setFilters({ ...filters, county: e.target.value, subCounty: "", ward: "", })} style={{ flex: 1, padding: "0.8rem 1rem", borderRadius: "0.75rem", border: "1px solid #ccc", fontSize: "1rem" }}>
           <option value="">- select county -</option>
                     {counties.map((county) => (
@@ -144,42 +144,42 @@ export default function Insights() {
       </section>
 
       {/* KPI CARDS */}
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem", marginBottom: "3rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto" }}>
+      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto", padding: "0 1.25rem" }}>
         <div style={{ padding: "1.5rem", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", display: "flex", alignItems: "center", gap: "1rem" }}>
-          <Home size={40} color="#E5553C" />
+          <Home size={40} color="var(--color-primary)" />
           <div>
             <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#555", marginBottom: "0.5rem" }}>Facilities</h3>
-            <p style={{ fontSize: "2rem", fontWeight: 700, color: "#E5553C" }}>{rows.reduce((sum, item) => sum + item.facilities, 0).toLocaleString()}</p>
+            <p style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-primary)" }}>{rows.reduce((sum, item) => sum + item.facilities, 0).toLocaleString()}</p>
           </div>
         </div>
 
         <div style={{ padding: "1.5rem", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", display: "flex", alignItems: "center", gap: "1rem" }}>
-          <Heart size={40} color="#E5553C" />
+          <Heart size={40} color="var(--color-primary)" />
           <div>
             <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#555", marginBottom: "0.5rem" }}>Children Under Care</h3>
-            <p style={{ fontSize: "2rem", fontWeight: 700, color: "#E5553C" }}>{rows.reduce((sum, item) => sum + item.children, 0).toLocaleString()}</p>
+            <p style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-primary)" }}>{rows.reduce((sum, item) => sum + item.children, 0).toLocaleString()}</p>
           </div>
         </div>
 
         <div style={{ padding: "1.5rem", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", display: "flex", alignItems: "center", gap: "1rem" }}>
-          <User size={40} color="#E5553C" />
+          <User size={40} color="var(--color-primary)" />
           <div>
             <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#555", marginBottom: "0.5rem" }}>Caregivers</h3>
-            <p style={{ fontSize: "2rem", fontWeight: 700, color: "#E5553C" }}>{rows.reduce((sum, item) => sum + item.caregivers, 0).toLocaleString()}</p>
+            <p style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-primary)" }}>{rows.reduce((sum, item) => sum + item.caregivers, 0).toLocaleString()}</p>
           </div>
         </div>
 
         <div style={{ padding: "1.5rem", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", display: "flex", alignItems: "center", gap: "1rem" }}>
-          <Users size={40} color="#E5553C" />
+          <Users size={40} color="var(--color-primary)" />
           <div>
             <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "#555", marginBottom: "0.5rem" }}>Members</h3>
-            <p style={{ fontSize: "2rem", fontWeight: 700, color: "#E5553C" }}>{rows.reduce((sum, item) => sum + item.members, 0).toLocaleString()}</p>
+            <p style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-primary)" }}>{rows.reduce((sum, item) => sum + item.members, 0).toLocaleString()}</p>
           </div>
         </div>
       </section>
 
       {/* TABLE */}
-      <section style={{ overflowX: "auto", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", padding: "1.5rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto" }}>
+      <section style={{ overflowX: "auto", borderRadius: "1rem", backgroundColor: "#fff", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", padding: "1.5rem", maxWidth: "1200px", margin: "0 auto 2.5rem auto", width: "calc(100% - 2.5rem)" }}>
         {currentRows.length === 0 ? (
             <div
             style={{
@@ -246,15 +246,15 @@ export default function Insights() {
 
         {/* PAGINATION */}
         <div style={{ display: "flex", justifyContent: "center", margin: "1.5rem 0", gap: "1rem" }}>
-          <button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} disabled={currentPage === 1} style={{ padding: "0.5rem 1rem", backgroundColor: "#E5553C", color: "#fff", borderRadius: "0.5rem", border: "none", cursor: currentPage === 1 ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.3rem" }}>
+          <button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))} disabled={currentPage === 1} style={{ padding: "0.5rem 1rem", backgroundColor: "var(--color-primary)", color: "#fff", borderRadius: "0.5rem", border: "none", cursor: currentPage === 1 ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.3rem" }}>
             <ChevronLeft size={16} /> Prev
           </button>
           <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>Page <strong>{currentPage}</strong> of {totalPages}</span>
-          <button onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} style={{ padding: "0.5rem 1rem", backgroundColor: "#E5553C", color: "#fff", borderRadius: "0.5rem", border: "none", cursor: currentPage === totalPages ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.3rem" }}>
+          <button onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} style={{ padding: "0.5rem 1rem", backgroundColor: "var(--color-primary)", color: "#fff", borderRadius: "0.5rem", border: "none", cursor: currentPage === totalPages ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: "0.3rem" }}>
             Next <ChevronRight size={16} />
           </button>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

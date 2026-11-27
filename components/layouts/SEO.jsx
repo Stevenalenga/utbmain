@@ -1,58 +1,39 @@
 "use client";
 
-import Head from "next/head";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { navLinks } from "@/lib/siteContent";
 
-const seoMap = {
-  "/": {
-    title: "Uhrtur Africa | Innovation, Impact & Sustainable Development",
-    description:
-      "Uhrtur Africa is driving innovation, social impact, and sustainable development across Africa through technology, consultancy, and community empowerment.",
+const extras = {
+  "/donate": {
+    title: "Donate | Uthabiti Africa",
+    description: "Support Uthabiti Africa Foundation programmes that strengthen childcare for families and care workers.",
   },
-  "/ua-foundation": {
-    title: "UA Foundation | Community Impact & Social Development",
-    description:
-      "UA Foundation focuses on education, empowerment, and sustainable community development initiatives across Africa.",
-  },
-  "/consultancy": {
-    title: "Consultancy | Uhrtur Africa Advisory Services",
-    description:
-      "Professional consultancy services in digital transformation, strategy, governance, and sustainable growth.",
-  },
-  "/news": {
-    title: "News & Updates | Uhrtur Africa",
-    description:
-      "Latest news, insights, and updates from Uhrtur Africa and its ecosystem.",
-  },
-  "/contact": {
-    title: "Contact Uhrtur Africa",
-    description:
-      "Get in touch with Uhrtur Africa for partnerships, consultancy, and collaborations.",
+  "/careers": {
+    title: "Careers | Uthabiti Africa",
+    description: "Open roles at Uthabiti Africa. Join the work of building Africa’s care economy infrastructure.",
   },
   "/insights": {
-    title: "Insights | Thought Leadership & Research",
-    description:
-      "Strategic insights, research, and thought leadership from Uhrtur Africa experts.",
+    title: "Insights | Uthabiti Africa",
+    description: "County-level figures on childcare facilities, children in care, caregivers, and network members.",
   },
 };
 
 export default function DynamicSEO() {
   const pathname = usePathname();
-  const seo = seoMap[pathname] || {
-    title: "Uhrtur Africa",
-    description: "Uhrtur Africa – Innovation, Impact and Sustainable Growth",
-  };
+  const match = navLinks.find((link) => link.href === pathname);
+  const seo = match
+    ? { title: match.title, description: match.description }
+    : extras[pathname] || {
+        title: "Uthabiti Africa",
+        description: "Building Africa’s care economy infrastructure.",
+      };
 
-  return (
-    <Head>
-      <title>{seo.title}</title>
-      <meta name="description" content={seo.description} />
+  useEffect(() => {
+    document.title = seo.title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", seo.description);
+  }, [seo.title, seo.description]);
 
-      {/* SEO extras */}
-      <meta property="og:title" content={seo.title} />
-      <meta property="og:description" content={seo.description} />
-      <meta property="og:type" content="website" />
-      <meta name="twitter:card" content="summary_large_image" />
-    </Head>
-  );
+  return null;
 }

@@ -5,7 +5,7 @@ export default function SiteLayout({ children }) {
   return (
     <>
       <Navbar />
-        {children}
+      <main id="main">{children}</main>
       <Footer />
     </>
   );

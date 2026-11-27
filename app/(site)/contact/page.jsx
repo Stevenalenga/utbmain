@@ -393,13 +393,15 @@ useEffect(() => {
             <div>
               <strong>Visit us</strong>
               <p>Mwaka Estate, House 3431, Suna Close, Dagoretti Corner</p>
+              <p>P.O. Box 3493 City Square 00200 Nairobi, Kenya</p>
             </div>
           </div>
           <div style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>
             <Phone size={24} color="var(--color-primary)" />
             <div>
               <strong>Call us</strong>
-              <p>(+254) 714-262626</p>
+              <p>Phone: (+254) 717-023-607</p>
+              <p>Tel: +254 714 919 191</p>
             </div>
           </div>
           <div style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>

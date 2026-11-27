@@ -94,7 +94,7 @@ export default function Donate() {
   };
 
   return (
-    <main className="bg-gray-50">
+    <div>
 
       {/* HERO */}
       <section
@@ -108,7 +108,7 @@ export default function Donate() {
           textAlign: "center",
           color: "var(--color-white)",
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6), rgba(229,85,60,0.35)), url('/photos/flickr-15.jpg')",
+            "linear-gradient(180deg, rgba(23,24,26,0.72), rgba(31,78,95,0.45)), url('/photos/flickr-15.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -275,7 +275,7 @@ export default function Donate() {
           Your support fuels impactful programs and drives systemic change in childcare and women’s empowerment across Africa.
         </p>
         <a
-          href="/contact"
+          href="/partner-connect"
           style={{
             padding: "0.9rem 2rem",
             backgroundColor: "var(--color-primary)",
@@ -288,6 +288,6 @@ export default function Donate() {
           Contact Us Now
         </a>
       </section>
-    </main>
+    </div>
   );
 }

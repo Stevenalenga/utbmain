@@ -17,7 +17,7 @@ export default function CareersPage() {
   const [openSlug, setOpenSlug] = useState(openRoles[0]?.slug || null);
 
   return (
-    <main style={{ overflowX: "hidden" }}>
+    <div style={{ overflowX: "hidden" }}>
       {/* Hero */}
       <section
         style={{
@@ -30,7 +30,7 @@ export default function CareersPage() {
           textAlign: "center",
           color: "#fff",
           backgroundImage:
-            "linear-gradient(180deg, rgba(15,15,15,0.7), rgba(229,85,60,0.45)), url('/photos/flickr-25.jpg')",
+            "linear-gradient(180deg, rgba(23,24,26,0.72), rgba(31,78,95,0.5)), url('/photos/flickr-25.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           padding: "6rem 1.5rem 4rem",
@@ -327,7 +327,7 @@ export default function CareersPage() {
           childcare systems, programmes and partnerships across Africa.
         </p>
         <Link
-          href="/contact"
+          href="/partner-connect"
           style={{
             display: "inline-block",
             padding: "0.85rem 1.8rem",
@@ -341,6 +341,6 @@ export default function CareersPage() {
           Get in touch
         </Link>
       </section>
-    </main>
+    </div>
   );
 }
